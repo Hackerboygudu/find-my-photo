@@ -1,0 +1,102 @@
+# Local / single-server stack:  cp .env.example .env  &&  docker compose up --build
+# Services: Postgres+pgvector, RustFS (S3-compatible storage), face service, API, background worker.
+# In production swap RustFS for AWS S3 / Cloudflare R2 / etc. and Postgres for a managed instance (see README).
+
+x-app-env: &app-env
+  NODE_ENV: ${NODE_ENV:-production}
+  PUBLIC_BASE_URL: ${PUBLIC_BASE_URL:-http://localhost:3000}
+  JWT_SECRET: ${JWT_SECRET:?set JWT_SECRET in .env (at least 32 random characters)}
+  DATABASE_URL: postgres://${POSTGRES_USER:-ep}:${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD in .env}@db:5432/${POSTGRES_DB:-engineers_photography}
+  S3_ENDPOINT: http://rustfs:9000
+  S3_PUBLIC_ENDPOINT: ${S3_PUBLIC_ENDPOINT:-http://localhost:9000}
+  S3_REGION: us-east-1
+  S3_BUCKET: ${S3_BUCKET:-engineers-photography}
+  S3_ACCESS_KEY_ID: ${MINIO_ROOT_USER:-minioadmin}
+  S3_SECRET_ACCESS_KEY: ${MINIO_ROOT_PASSWORD:?set MINIO_ROOT_PASSWORD in .env}
+  S3_FORCE_PATH_STYLE: "true"
+  CDN_BASE_URL: ${CDN_BASE_URL:-}
+  FACE_SERVICE_URL: http://face:8000
+  FACE_SERVICE_TOKEN: ${FACE_SERVICE_TOKEN:-}
+  FACE_MATCH_THRESHOLD: ${FACE_MATCH_THRESHOLD:-0.4}
+  ADMIN_EMAIL: ${ADMIN_EMAIL:-}
+  ADMIN_PASSWORD: ${ADMIN_PASSWORD:-}
+  SITE_EMAIL: ${SITE_EMAIL:-}
+  SITE_PHONE: ${SITE_PHONE:-}
+  SITE_WHATSAPP: ${SITE_WHATSAPP:-}
+  SITE_INSTAGRAM: ${SITE_INSTAGRAM:-}
+  SITE_ADDRESS: ${SITE_ADDRESS:-}
+  WORKER_CONCURRENCY: ${WORKER_CONCURRENCY:-2}
+
+services:
+  db:
+    image: pgvector/pgvector:pg16
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-ep}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      POSTGRES_DB: ${POSTGRES_DB:-engineers_photography}
+    volumes:
+      - dbdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-ep} -d ${POSTGRES_DB:-engineers_photography}"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+  rustfs:
+    image: rustfs/rustfs:latest
+    restart: unless-stopped
+    command: ["/data"]
+    environment:
+      RUSTFS_ACCESS_KEY: ${MINIO_ROOT_USER:-minioadmin}
+      RUSTFS_SECRET_KEY: ${MINIO_ROOT_PASSWORD:?set MINIO_ROOT_PASSWORD in .env}
+      RUSTFS_ADDRESS: ":9000"
+      RUSTFS_CONSOLE_ADDRESS: ":9001"
+      RUSTFS_CONSOLE_ENABLE: "true"
+    ports:
+      - "9000:9000"   # S3 API (browsers upload/download here via presigned URLs)
+      - "9001:9001"   # admin console
+    volumes:
+      - miniodata:/data
+
+  face:
+    build: ./face-service
+    restart: unless-stopped
+    environment:
+      FACE_SERVICE_TOKEN: ${FACE_SERVICE_TOKEN:-}
+      FACE_TILING: ${FACE_TILING:-1}
+    # Uncomment for NVIDIA GPUs (also switch onnxruntime to onnxruntime-gpu in requirements.txt):
+    # deploy:
+    #   resources:
+    #     reservations:
+    #       devices: [{ driver: nvidia, count: 1, capabilities: [gpu] }]
+
+  api:
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+    restart: unless-stopped
+    environment: *app-env
+    depends_on:
+      db: { condition: service_healthy }
+      rustfs: { condition: service_started }
+      face: { condition: service_started }
+    ports:
+      - "3000:3000"
+
+  worker:
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+    restart: unless-stopped
+    command: ["node", "src/worker.js"]
+    environment: *app-env
+    depends_on:
+      db: { condition: service_healthy }
+      rustfs: { condition: service_started }
+      face: { condition: service_started }
+    # Scale throughput:  docker compose up -d --scale worker=3
+
+volumes:
+  dbdata:
+  miniodata:

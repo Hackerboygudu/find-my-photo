@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Photographer login | ENGINEERS PHOTOGRAPHY</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/site.css">
+<link rel="stylesheet" href="/css/admin.css">
+</head>
+<body class="login-body">
+  <main class="login-card">
+    <a href="/" class="brand">ENGINEERS <span>PHOTOGRAPHY</span></a>
+    <p class="eyebrow" style="margin:18px 0 6px">Photographer dashboard</p>
+    <h1>Welcome back</h1>
+    <div id="err" class="alert alert-err hidden" role="alert"></div>
+    <form id="form" novalidate>
+      <div class="field"><label for="email">Email</label><input id="email" class="input" type="email" autocomplete="username" required autofocus></div>
+      <div class="field"><label for="password">Password</label><input id="password" class="input" type="password" autocomplete="current-password" required></div>
+      <button class="btn btn-dark" style="width:100%" type="submit" id="btn">Sign in</button>
+    </form>
+    <p class="help" style="text-align:center;margin-top:18px"><a href="/">&larr; Back to website</a></p>
+  </main>
+  <script type="module" src="/js/admin-login.js"></script>
+</body>
+</html>
