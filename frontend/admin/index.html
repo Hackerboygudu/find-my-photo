@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Dashboard | ENGINEERS PHOTOGRAPHY</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/site.css">
+<link rel="stylesheet" href="/css/admin.css">
+</head>
+<body>
+<div class="shell">
+  <aside class="side" id="side">
+    <a href="/admin" class="brand">ENG<span>.</span> PHOTO</a>
+    <nav id="sideNav">
+      <a href="#/" data-route="home">Overview</a>
+      <a href="#/albums" data-route="albums">Albums</a>
+      <a href="#/messages" data-route="messages">Messages <b class="badge hidden" id="unread"></b></a>
+      <a href="#/settings" data-route="settings">Settings</a>
+    </nav>
+    <div class="side-foot">
+      <a href="/" target="_blank" rel="noopener">View website ↗</a>
+      <button id="logout" class="linkbtn">Sign out</button>
+    </div>
+  </aside>
+  <div class="main">
+    <header class="mobilebar">
+      <button id="sideBtn" class="menu-btn" aria-label="Menu"></button>
+      <span class="brand">ENGINEERS <span>PHOTOGRAPHY</span></span>
+    </header>
+    <main id="view" class="view" tabindex="-1"><div class="boot"><span class="spinner dark"></span></div></main>
+  </div>
+</div>
+<script type="module" src="/js/admin.js"></script>
+</body>
+</html>

@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ENGINEERS PHOTOGRAPHY | Find Your Wedding Memories in Seconds</title>
+<meta name="description" content="Scan the wedding QR code, upload a selfie and instantly find every photo you appear in. AI wedding photo finder by ENGINEERS PHOTOGRAPHY.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/site.css">
+<link rel="stylesheet" href="/css/home.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2314110f'/%3E%3Ctext x='32' y='43' font-family='Georgia,serif' font-size='34' text-anchor='middle' fill='%23b8923f'%3EE%3C/text%3E%3C/svg%3E">
+</head>
+<body>
+
+<header class="nav" id="nav">
+  <div class="wrap">
+    <a href="/" class="brand" aria-label="ENGINEERS PHOTOGRAPHY home">ENGINEERS <span>PHOTOGRAPHY</span></a>
+    <button class="menu-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false"></button>
+    <nav class="nav-links" id="navLinks">
+      <a href="#how">How it works</a>
+      <a href="#albums">Albums</a>
+      <a href="#scan">Scan</a>
+      <a href="#about">About</a>
+      <a href="#contact">Contact</a>
+      <a href="#find" class="btn btn-gold btn-sm">Find my photos</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <!-- HERO -->
+  <section class="hero" id="top">
+    <div class="hero-bg" aria-hidden="true"></div>
+    <div class="hero-shade" aria-hidden="true"></div>
+    <div class="wrap hero-inner">
+      <p class="eyebrow hero-eyebrow">AI wedding photo finder</p>
+      <h1>Find Your Wedding<br><em>Memories</em> in Seconds</h1>
+      <p class="hero-sub">Scan. Upload Your Selfie. Discover Your Moments.</p>
+      <div class="hero-cta">
+        <a href="#find" class="btn btn-gold">Find My Photos</a>
+        <a href="#how" class="btn btn-light">How it works</a>
+      </div>
+    </div>
+    <a href="#how" class="scroll-cue" aria-label="Scroll down"><span></span></a>
+  </section>
+
+  <!-- FIND MY PHOTOS -->
+  <section class="section find" id="find">
+    <div class="wrap find-card reveal">
+      <div>
+        <p class="eyebrow">Guests</p>
+        <h2>Open your wedding album</h2>
+        <p class="lead">Scan the QR code at the wedding with your phone camera &mdash; it opens your album straight away. Have the album link or code instead? Paste it here.</p>
+      </div>
+      <form id="findForm" class="find-form" novalidate>
+        <label class="sr-only" for="albumCode">Album link or code</label>
+        <input id="albumCode" class="input" placeholder="Paste album link or code" autocomplete="off" autocapitalize="off" spellcheck="false">
+        <button class="btn btn-dark" type="submit">Open album</button>
+        <p class="help" id="findErr" role="alert" style="grid-column:1/-1;color:var(--danger);margin:0"></p>
+      </form>
+    </div>
+  </section>
+
+  <!-- FEATURED ALBUMS -->
+  <section class="section albums" id="albums">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <p class="eyebrow">Portfolio</p>
+        <h2>Featured wedding albums</h2>
+        <div class="ornament">&#10022;</div>
+      </div>
+      <div class="album-grid" id="albumGrid" aria-live="polite"></div>
+      <p class="help center" id="albumsEmpty" hidden>Featured albums will appear here soon.</p>
+    </div>
+  </section>
+
+  <!-- HOW IT WORKS -->
+  <section class="section how" id="how">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <p class="eyebrow">Simple &amp; private</p>
+        <h2>How it works</h2>
+        <div class="ornament">&#10022;</div>
+      </div>
+      <ol class="steps">
+        <li class="step reveal"><span class="step-no">01</span><h3>Scan the QR code</h3><p>Find the ENGINEERS PHOTOGRAPHY QR code on the wedding card, banner or photo frame and scan it with your phone camera.</p></li>
+        <li class="step reveal"><span class="step-no">02</span><h3>Upload a selfie</h3><p>Take a quick selfie or pick one from your gallery. No account and no app &mdash; just your face and a tap.</p></li>
+        <li class="step reveal"><span class="step-no">03</span><h3>AI finds your photos</h3><p>Our face recognition compares your selfie with every face in the album and gathers every photo you appear in &mdash; even group shots.</p></li>
+        <li class="step reveal"><span class="step-no">04</span><h3>Download in full quality</h3><p>Preview, pick your favourites or download everything as a ZIP. You always get the original, full-resolution files.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- QR INSTRUCTIONS -->
+  <section class="section scan" id="scan">
+    <div class="wrap scan-grid">
+      <div class="reveal">
+        <p class="eyebrow">Scanning guide</p>
+        <h2>How to scan the QR code</h2>
+        <ol class="scan-list">
+          <li><b>iPhone:</b> open the Camera app, point it at the code and tap the banner that appears.</li>
+          <li><b>Android:</b> open Camera or Google Lens and point it at the code, then tap the link.</li>
+          <li><b>Tip:</b> hold steady about 20&ndash;30&nbsp;cm away, in good light, until the code is sharp.</li>
+          <li><b>No luck?</b> Ask the photographer for the album link and paste it in the box above.</li>
+        </ol>
+      </div>
+      <div class="qr-demo reveal" aria-hidden="true">
+        <div class="phone">
+          <div class="phone-notch"></div>
+          <div class="qr-frame"><i></i><i></i><i></i><i></i><div class="scanline"></div>
+            <svg viewBox="0 0 21 21" shape-rendering="crispEdges"><path fill="#14110f" d="M0 0h7v7H0zM14 0h7v7h-7zM0 14h7v7H0zM1 1v5h5V1zM15 1v5h5V1zM1 15v5h5v-5zM2 2h3v3H2zM16 2h3v3h-3zM2 16h3v3H2zM8 1h2v2H8zM11 3h2v2h-2zM8 6h1v2H8zM10 8h3v2h-3zM8 10h2v2H8zM14 9h2v2h-2zM17 8h3v2h-3zM12 11h2v2h-2zM16 12h2v3h-2zM9 14h3v2H9zM13 15h2v2h-2zM17 17h3v2h-3zM9 18h2v3H9zM13 19h3v2h-3z"/></svg>
+          </div>
+          <p>Scan to find your photos</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRIVACY -->
+  <section class="section privacy">
+    <div class="wrap privacy-grid">
+      <div class="reveal"><h3>Your selfie stays private</h3><p>Your selfie is used once to find matches and is then deleted. It is never stored unless you choose to keep your search for later.</p></div>
+      <div class="reveal"><h3>You are in control</h3><p>Delete your face-search data at any time with one tap. Only people who have the album QR code can open an album.</p></div>
+      <div class="reveal"><h3>Original quality, always</h3><p>Downloads are the photographer&rsquo;s untouched originals, delivered through temporary private links.</p></div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section class="section about" id="about">
+    <div class="wrap about-grid">
+      <div class="about-art reveal" aria-hidden="true"><div class="frame"><span>E</span></div></div>
+      <div class="reveal">
+        <p class="eyebrow">About us</p>
+        <h2>ENGINEERS PHOTOGRAPHY</h2>
+        <p class="lead">We approach wedding photography with an engineer&rsquo;s precision and an artist&rsquo;s heart &mdash; every frame composed with care, every emotion kept true.</p>
+        <p>Weddings produce thousands of photographs, and guests rarely see the ones they are in. So we built a smarter way to share them: one QR code, one selfie, and every guest receives their own personal gallery, in the full quality we shot it.</p>
+        <p>From intimate ceremonies to grand celebrations, our team delivers timeless imagery and a delivery experience your guests will talk about.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section class="section contact" id="contact">
+    <div class="wrap contact-grid">
+      <div class="reveal">
+        <p class="eyebrow">Get in touch</p>
+        <h2>Let&rsquo;s capture your day</h2>
+        <p class="lead">Planning a wedding or event? Tell us about it and we&rsquo;ll get back to you.</p>
+        <ul class="contact-list" id="contactList"></ul>
+      </div>
+      <form id="contactForm" class="contact-form reveal" novalidate>
+        <div class="field"><label for="cName">Your name</label><input id="cName" class="input" name="name" required maxlength="120" autocomplete="name"></div>
+        <div class="field"><label for="cEmail">Email</label><input id="cEmail" class="input" name="email" type="email" required maxlength="200" autocomplete="email"></div>
+        <div class="field"><label for="cPhone">Phone (optional)</label><input id="cPhone" class="input" name="phone" type="tel" maxlength="40" autocomplete="tel"></div>
+        <div class="field"><label for="cMsg">Message</label><textarea id="cMsg" class="textarea" name="message" required maxlength="3000"></textarea></div>
+        <input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <div id="contactMsg" role="status"></div>
+        <button class="btn btn-dark" type="submit">Send message</button>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="wrap">
+    <a href="/" class="brand">ENGINEERS <span>PHOTOGRAPHY</span></a>
+    <p>Wedding photography &middot; AI photo delivery</p>
+    <p class="small">&copy; <span id="year"></span> ENGINEERS PHOTOGRAPHY. All rights reserved. &middot; <a href="/admin">Photographer login</a></p>
+  </div>
+</footer>
+
+<script type="module" src="/js/home.js"></script>
+</body>
+</html>
